@@ -103,7 +103,7 @@ style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
 </p>
 <center>
 <p>
-<a href="file:///C:/Users/ALUMNO-1/Documents/proyectito/Pedido.html">
+<a href="Pedido.html">
 <button id="btn"
 type="submit">PEDIR</button></a>
 </p>
@@ -129,3 +129,372 @@ title="W3.CSS" target="_blank">w3.css</a>
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>polleria</title>
+
+    <style>
+        body {
+            background-color: #ffff99;
+            font-family: fantasy;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            width: 95%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .pedido, .resumen {
+            background: #FFCC99;
+            border: 2px solid #990066;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .pedido {
+            width: 55%;
+            text-align: center;
+        }
+
+        .resumen {
+            width: 40%;
+            background: beige;
+            display: none;
+        }
+
+        .t2 {
+            background: red;
+            color: white;
+            padding: 5px;
+        }
+
+        .encabezado {
+            color: #990066;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .titu {
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .boton {
+            background-color: skyblue;
+            color: black;
+            border-radius: 5px;
+            height: 60px;
+            width: 150px;
+            cursor: pointer;
+            font-size: 15px;
+            border: none; 
+        }
+
+        .boton:hover {
+            background-color: deepskyblue;
+        }
+
+        label {
+            font-size: 20px;
+        }
+
+        input[type="text"], select {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 10px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            color: #333333;
+        }
+
+        .total {
+            background-color: #e6e6e6;
+            font-weight: bold;
+        }
+
+            .contenedor {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pedido, .resumen {
+                width: 100%;
+                box-sizing: border-box;
+            }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="pedido">
+
+        <h1 class="encabezado">
+            BIENVENIDOS A PEDIDOS POLLERÍA TAL. 🍗🍗🍗
+        </h1>
+
+        <div class="t2">
+            <h1 class="titu">ORDENA AQUÍ ONLINE</h1>
+        </div>
+
+        <br>
+
+        <legend style="font-size: 30px;">
+            <em>Pida aquí 📌</em>
+        </legend>
+
+        <br>
+
+        <form id="formPedido">
+
+            <label>Nombre:</label>
+            <input type="text" id="nom" placeholder="Ingrese su nombre"required>
+
+            <br>
+
+            <label>Dirección:</label>
+            <input type="text" id="dir" placeholder="Ingrese su dirección" required>
+
+            <br><br>
+
+            <legend style="font-size: 27px;">
+                Opciones de pedido
+            </legend>
+
+            <br>
+
+            <label>Complemento:</label>
+
+            <br><br>
+
+            <input type="checkbox" id="comp" value="Ninguno"> Ninguno
+            <br>
+
+            <input type="checkbox" id="comp1" value="Frijoles"> Frijoles
+            <br>
+
+            <input type="checkbox" id="comp2" value="Espaguetis"> Espaguetis
+            <br>
+
+            <input type="checkbox" id="comp3" value="Pescueso"> Pescueso
+            <br>
+
+            <input type="checkbox" id="comp4" value="Chamorro"> Chamorro
+            <br>
+
+            <input type="checkbox" id="comp5" value="Salchicha"> Salchicha
+            <br>
+
+            <input type="checkbox" id="comp6" value="Arroz"> Arroz
+            <br>
+
+            <input type="checkbox" id="comp7" value="Salsa"> Salsa
+
+            <br><br>
+
+            <label>Tipo de pollo:</label>
+
+            <select id="pollo">
+                <option value="Ninguno">Ninguno</option>
+                <option value="Ranchero">Ranchero</option>
+                <option value="Rostizado">Rostizado</option>
+            </select>
+
+            <br><br>
+
+            <label>Combo a elegir:</label>
+
+            <select id="combo">
+                <option value="Ninguno">Ninguno</option>
+                <option value="Combo 1">Combo 1 complemento, 1 pollo, 1 salsa</option>
+                <option value="Combo 2">Combo 2 pollos, 1 complemento, 1 salsa, 1 coca de 3lt</option>
+                <option value="Combo 2 pollos">Combo 2 pollos</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit" id="btn" class="boton">
+                ¡¡HACER PEDIDO!!
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="resumen">
+
+        <h2 style="text-align:center; color:#990066;">
+            RESUMEN DEL PEDIDO
+        </h2>
+
+        <p>
+            A nombre de:
+            <div id="divnom"></div>
+        </p>
+
+        <p>
+            Dirección:
+            <div id="divdir"></div>
+        </p>
+
+        <table>
+
+            <tr>
+                <th colspan="3" style="text-align:center;">
+                    Orden:
+                </th>
+            </tr>
+
+            <tr>
+                <td>Complemento:</td>
+                <td id="pan">Ninguno</td>
+                <td id="precioComp">$0.00</td>
+            </tr>
+
+            <tr>
+                <td>Pollo:</td>
+                <td id="pan1">Ninguno</td>
+                <td id="precioPollo">$0.00</td>
+            </tr>
+
+            <tr>
+                <td>Combo:</td>
+                <td id="pan2">Ninguno</td>
+                <td id="precioCombo">$0.00</td>
+            </tr>
+
+            <tr class="total">
+                <td colspan="2" style="text-align:right;">
+                    Total:
+                </td>
+                <td id="total">$0.00</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.getElementById("formPedido").addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const nom1 = document.getElementById("nom").value.trim();
+    const dir1 = document.getElementById("dir").value.trim();
+
+    const po = document.getElementById("pollo").value;
+    const co = document.getElementById("combo").value;
+
+    const complementos = [
+        {id: "comp", nombre: "Ninguno"},
+        {id: "comp1", nombre: "Frijoles"},
+        {id: "comp2", nombre: "Espaguetis"},
+        {id: "comp3", nombre: "Pescueso"},
+        {id: "comp4", nombre: "Chamorro"},
+        {id: "comp5", nombre: "Salchicha"},
+        {id: "comp6", nombre: "Arroz"},
+        {id: "comp7", nombre: "Salsa"}
+    ];
+
+    const seleccionados = complementos
+        .filter(item => document.getElementById(item.id).checked)
+        .map(item => item.nombre);
+
+    const to = seleccionados.join(", ") || "Ninguno";
+
+    document.getElementById("divnom").textContent = nom1;
+    document.getElementById("divdir").textContent = dir1;
+
+    document.getElementById("pan").textContent = to;
+    document.getElementById("pan1").textContent = po;
+    document.getElementById("pan2").textContent = co;
+
+    let precioComp = seleccionados.filter(nombre => nombre !== "Ninguno").length * 30;
+    let precioPollo = 0;
+    let precioCombo = 0;
+
+    if (po === "Ranchero") {
+        precioPollo = 40;
+    }
+
+    if (po === "Rostizado") {
+        precioPollo = 50;
+    }
+
+    if (co === "Combo 1") {
+        precioCombo = 60;
+    }
+
+    if (co === "Combo 2") {
+        precioCombo = 220;
+    }
+
+    if (co === "Combo 2 pollos") {
+        precioCombo = 220;
+    }
+
+    let total = precioComp + precioPollo + precioCombo;
+
+    document.getElementById("precioComp").textContent =
+        "$" + precioComp.toFixed(2);
+
+    document.getElementById("precioPollo").textContent =
+        "$" + precioPollo.toFixed(2);
+
+    document.getElementById("precioCombo").textContent =
+        "$" + precioCombo.toFixed(2);
+
+    document.getElementById("total").textContent =
+        "$" + total.toFixed(2);
+
+    document.querySelector(".resumen").style.display = "block";
+
+    console.log("Pedido realizado por: " + nom1);
+    console.log("Dirección: " + dir1);
+    console.log("Complementos: " + to);
+    console.log("Pollo: " + po);
+    console.log("Combo: " + co);
+    console.log("Total: $" + total.toFixed(2));
+
+});
+
+</script>
+
+</body>
+</html>
+
