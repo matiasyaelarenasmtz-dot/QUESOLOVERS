@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,8 +7,8 @@
 
     <style>
         body {
-            background-color: #ffff99;
-            font-family: fantasy;
+            background-color: #993300;
+           
             display: flex;
             justify-content: center;
             align-items: center;
@@ -29,8 +27,8 @@
         }
 
         .pedido, .resumen {
-            background: #FFCC99;
-            border: 2px solid #990066;
+            background: #fff8ee;
+            border: 2px solid #000000;
             padding: 20px;
             border-radius: 10px;
         }
@@ -47,13 +45,13 @@
         }
 
         .t2 {
-            background: red;
+            background: #ff6600;
             color: white;
             padding: 5px;
         }
 
         .encabezado {
-            color: #990066;
+            color: #000000;
             padding: 10px;
             text-align: center;
         }
@@ -65,18 +63,18 @@
         }
 
         .boton {
-            background-color: skyblue;
-            color: black;
+            background-color: #ff6633;
+            color:#ffffff;
             border-radius: 5px;
             height: 60px;
             width: 150px;
             cursor: pointer;
             font-size: 15px;
-            border: none; 
+            border: 1;
         }
 
         .boton:hover {
-            background-color: deepskyblue;
+            background-color: #cc3300;
         }
 
         label {
@@ -131,18 +129,16 @@
     <div class="pedido">
 
         <h1 class="encabezado">
-            BIENVENIDOS A PEDIDOS POLLERÍA TAL. 🍗🍗🍗
+            PEDIDOS POLLOS LOCOS 🍗
         </h1>
 
         <div class="t2">
-            <h1 class="titu">ORDENA AQUÍ ONLINE</h1>
+            <h1 class="titu">♦ ORDENA AQUÍ ♦</h1>
         </div>
 
         <br>
 
-        <legend style="font-size: 30px;">
-            <em>Pida aquí 📌</em>
-        </legend>
+       
 
         <br>
 
@@ -215,7 +211,7 @@
             <br><br>
 
             <button type="submit" id="btn" class="boton">
-                ¡¡HACER PEDIDO!!
+                <strong>¡¡HACER PEDIDO!!</strong>
             </button>
 
         </form>
@@ -225,7 +221,7 @@
 
     <div class="resumen">
 
-        <h2 style="text-align:center; color:#990066;">
+        <h2 style="text-align:center; ">
             RESUMEN DEL PEDIDO
         </h2>
 
@@ -239,37 +235,37 @@
             <div id="divdir"></div>
         </p>
 
-        <table>
+        <table id="pp">
 
             <tr>
-                <th colspan="3" style="text-align:center;">
+                <th colspan="3" style="text-align:center; background-color: #ff9966;">
                     Orden:
                 </th>
             </tr>
 
             <tr>
-                <td>Complemento:</td>
-                <td id="pan">Ninguno</td>
-                <td id="precioComp">$0.00</td>
+                <td style="background-color: #ffcc99;">Complemento:</td>
+                <td id="pan" style="background-color: #ffffcc;">Ninguno</td>
+                <td id="precioComp" style="background-color: #ffcc99;">$0.00</td>
             </tr>
 
             <tr>
-                <td>Pollo:</td>
-                <td id="pan1">Ninguno</td>
-                <td id="precioPollo">$0.00</td>
+                <td style="background-color: #ffffcc;">Pollo:</td>
+                <td id="pan1" style="background-color: #ffcc99;">Ninguno</td>
+                <td id="precioPollo" style="background-color: #ffffcc";>$0.00</td>
             </tr>
 
             <tr>
-                <td>Combo:</td>
-                <td id="pan2">Ninguno</td>
-                <td id="precioCombo">$0.00</td>
+                <td style="background-color: #ffcc99;">Combo:</td>
+                <td id="pan2" style="background-color: #ffffcc;">Ninguno</td>
+                <td id="precioCombo" style="background-color: #ffcc99;">$0.00</td>
             </tr>
 
             <tr class="total">
-                <td colspan="2" style="text-align:right;">
+                <td colspan="2" style="text-align:right;background-color: #ff9966;">
                     Total:
                 </td>
-                <td id="total">$0.00</td>
+                <td id="total"style= "background-color: #ff9966;">$0.00</td>
             </tr>
 
         </table>
@@ -368,3 +364,4 @@ document.getElementById("formPedido").addEventListener("submit", (event) => {
 
 </body>
 </html>
+
