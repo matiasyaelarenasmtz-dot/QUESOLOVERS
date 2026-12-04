@@ -1,366 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>polleria</title>
+<meta charset="UTF-8">
+<title>Rosticería Pollos Locos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
 
-    <style>
-        body {
-            background-color: #993300;
-           
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
+<style>
+body {
+font-family: "Times New Roman", serif;
+background-color: #993300;
+}
+h1, h2, h3, h4, h5, h6 {
+font-family: serif;
+letter-spacing: 5px;
+}
 
-        .contenedor {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 20px;
-            width: 95%;
-            padding: 20px;
-            box-sizing: border-box;
-        }
+/* Barra superior */
+.barra {
+background: #fff8ee !important;
+border-bottom: 4px solid #ff6600;
+}
+.barra a { color: #993300; font-weight: bold; }
+.barra a:hover { background-color: #ff6600 !important; color: #ffffff !important; }
 
-        .pedido, .resumen {
-            background: #fff8ee;
-            border: 2px solid #000000;
-            padding: 20px;
-            border-radius: 10px;
-        }
+/* Secciones tipo tarjeta (mismo estilo que la página de pedidos) */
+.tarjeta {
+background: #fff8ee;
+border: 2px solid #000000;
+border-radius: 10px;
+margin: 20px 10px;
+padding: 20px;
+}
+.tarjeta h1 { color: #993300; }
+.tarjeta h4 { color: #ff6600; }
 
-        .pedido {
-            width: 55%;
-            text-align: center;
-        }
+/* Franja naranja de títulos */
+.t2 {
+background: #ff6600;
+color: white;
+padding: 5px;
+text-align: center;
+border-radius: 5px;
+}
 
-        .resumen {
-            width: 40%;
-            background: beige;
-            display: none;
-        }
+/* Botón PEDIR */
+.btn-pedir {
+background: linear-gradient(135deg, #ff6600, #cc3300);
+color: #ffffff;
+font-family: Arial, sans-serif;
 
-        .t2 {
-            background: #ff6600;
-            color: white;
-            padding: 5px;
-        }
+font-size: 22px;
+font-weight: bold;
+letter-spacing: 3px;
+padding: 18px 50px;
+border: 3px solid #000000;
+border-radius: 50px;
+box-shadow: 0 6px 0 #7a2600, 0 10px 15px rgba(0, 0, 0, 0.4);
+cursor: pointer;
+transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-pedir:hover {
+transform: translateY(-3px);
+box-shadow: 0 9px 0 #7a2600, 0 14px 20px rgba(0, 0, 0, 0.45);
+}
+.btn-pedir:active {
+transform: translateY(4px);
+box-shadow: 0 2px 0 #7a2600;
+}
 
-        .encabezado {
-            color: #000000;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .titu {
-            color: white;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .boton {
-            background-color: #ff6633;
-            color:#ffffff;
-            border-radius: 5px;
-            height: 60px;
-            width: 150px;
-            cursor: pointer;
-            font-size: 15px;
-            border: 1;
-        }
-
-        .boton:hover {
-            background-color: #cc3300;
-        }
-
-        label {
-            font-size: 20px;
-        }
-
-        input[type="text"], select {
-            padding: 8px;
-            margin: 5px;
-            border-radius: 5px;
-            border: 1px solid gray;
-        }
-
-        th, td {
-            border: 1px solid #dddddd;
-            text-align: left;
-            padding: 10px;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            background: white;
-        }
-
-        th {
-            background-color: #f2f2f2;
-            color: #333333;
-        }
-
-        .total {
-            background-color: #e6e6e6;
-            font-weight: bold;
-        }
-
-            .contenedor {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .pedido, .resumen {
-                width: 100%;
-                box-sizing: border-box;
-            }
-    </style>
+footer { background: #2b1100 !important; color: #fff8ee; }
+footer a { color: #ff9966; }
+</style>
 </head>
 
 <body>
 
-<div class="contenedor">
+<!-- Barra de navegación -->
+<div class="w3-flex w3-top w3-wide w3-padding w3-card barra">
+<a href="#home" class="w3-button">Los quesolovers</a>
 
-    <div class="pedido">
-
-        <h1 class="encabezado">
-            PEDIDOS POLLOS LOCOS 🍗
-        </h1>
-
-        <div class="t2">
-            <h1 class="titu">♦ ORDENA AQUÍ ♦</h1>
-        </div>
-
-        <br>
-
-       
-
-        <br>
-
-        <form id="formPedido">
-
-            <label>Nombre:</label>
-            <input type="text" id="nom" placeholder="Ingrese su nombre"required>
-
-            <br>
-
-            <label>Dirección:</label>
-            <input type="text" id="dir" placeholder="Ingrese su dirección" required>
-
-            <br><br>
-
-            <legend style="font-size: 27px;">
-                Opciones de pedido
-            </legend>
-
-            <br>
-
-            <label>Complemento:</label>
-
-            <br><br>
-
-            <input type="checkbox" id="comp" value="Ninguno"> Ninguno
-            <br>
-
-            <input type="checkbox" id="comp1" value="Frijoles"> Frijoles
-            <br>
-
-            <input type="checkbox" id="comp2" value="Espaguetis"> Espaguetis
-            <br>
-
-            <input type="checkbox" id="comp3" value="Pescueso"> Pescueso
-            <br>
-
-            <input type="checkbox" id="comp4" value="Chamorro"> Chamorro
-            <br>
-
-            <input type="checkbox" id="comp5" value="Salchicha"> Salchicha
-            <br>
-
-            <input type="checkbox" id="comp6" value="Arroz"> Arroz
-            <br>
-
-            <input type="checkbox" id="comp7" value="Salsa"> Salsa
-
-            <br><br>
-
-            <label>Tipo de pollo:</label>
-
-            <select id="pollo">
-                <option value="Ninguno">Ninguno</option>
-                <option value="Ranchero">Ranchero</option>
-                <option value="Rostizado">Rostizado</option>
-            </select>
-
-            <br><br>
-
-            <label>Combo a elegir:</label>
-
-            <select id="combo">
-                <option value="Ninguno">Ninguno</option>
-                <option value="Combo 1">Combo 1 complemento, 1 pollo, 1 salsa</option>
-                <option value="Combo 2">Combo 2 pollos, 1 complemento, 1 salsa, 1 coca de 3lt</option>
-                <option value="Combo 2 pollos">Combo 2 pollos</option>
-            </select>
-
-            <br><br>
-
-            <button type="submit" id="btn" class="boton">
-                <strong>¡¡HACER PEDIDO!!</strong>
-            </button>
-
-        </form>
-
-    </div>
-
-
-    <div class="resumen">
-
-        <h2 style="text-align:center; ">
-            RESUMEN DEL PEDIDO
-        </h2>
-
-        <p>
-            A nombre de:
-            <div id="divnom"></div>
-        </p>
-
-        <p>
-            Dirección:
-            <div id="divdir"></div>
-        </p>
-
-        <table id="pp">
-
-            <tr>
-                <th colspan="3" style="text-align:center; background-color: #ff9966;">
-                    Orden:
-                </th>
-            </tr>
-
-            <tr>
-                <td style="background-color: #ffcc99;">Complemento:</td>
-                <td id="pan" style="background-color: #ffffcc;">Ninguno</td>
-                <td id="precioComp" style="background-color: #ffcc99;">$0.00</td>
-            </tr>
-
-            <tr>
-                <td style="background-color: #ffffcc;">Pollo:</td>
-                <td id="pan1" style="background-color: #ffcc99;">Ninguno</td>
-                <td id="precioPollo" style="background-color: #ffffcc";>$0.00</td>
-            </tr>
-
-            <tr>
-                <td style="background-color: #ffcc99;">Combo:</td>
-                <td id="pan2" style="background-color: #ffffcc;">Ninguno</td>
-                <td id="precioCombo" style="background-color: #ffcc99;">$0.00</td>
-            </tr>
-
-            <tr class="total">
-                <td colspan="2" style="text-align:right;background-color: #ff9966;">
-                    Total:
-                </td>
-                <td id="total"style= "background-color: #ff9966;">$0.00</td>
-            </tr>
-
-        </table>
-
-    </div>
-
+<nav class="w3-flex w3-hide-small" style="margin-left:auto">
+<a href="#about" class="w3-button">Conócenos</a>
+<a href="#menu" class="w3-button">Menú</a>
+<a href="#contact" class="w3-button">Contacto</a>
+</nav>
 </div>
 
+<!-- Encabezado -->
+<header class="w3-display-container">
+<img src="multimedia/o.jpg" style="width:100%" alt="Pollos Locos">
+<div class="w3-display-bottomleft w3-padding w3-text-white w3-opacity-min">
+<h1>Pollos locos</h1>
+</div>
+</header>
 
-<script>
+<!-- Contenido -->
+<main id="home" class="w3-content" style="max-width:1000px">
 
-document.getElementById("formPedido").addEventListener("submit", (event) => {
+<!-- Sobre la rosticería -->
+<section id="about" class="w3-grid tarjeta"
+style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
 
-    event.preventDefault();
+<div class="w3-padding-large">
+<img src="multimedia/p.jpg" class="w3-round w3-opacity-min" style="width:100%"
+alt="Mesa">
+</div>
 
-    const nom1 = document.getElementById("nom").value.trim();
-    const dir1 = document.getElementById("dir").value.trim();
+<div class="w3-padding-large">
+<h1 class="w3-center">Sobre la rosticería</h1>
+<h5 class="w3-center">Pollos locos</h5>
+<p class="w3-large">
+La pollería fue fundada en 2018. Según el dueño, al principio fue difícil conseguir
+clientes porque eran nuevos, pero con el paso del tiempo se hizo popular porque
+tenían bastante variedad.</p>
+<p class="w3-large w3-text-grey">
+También era la única pollería de la zona, así que la gente empezó a ir y se hizo
+popular solo por ser la única en la zona.</p>
+</div>
 
-    const po = document.getElementById("pollo").value;
-    const co = document.getElementById("combo").value;
+</section>
 
-    const complementos = [
-        {id: "comp", nombre: "Ninguno"},
-        {id: "comp1", nombre: "Frijoles"},
-        {id: "comp2", nombre: "Espaguetis"},
-        {id: "comp3", nombre: "Pescueso"},
-        {id: "comp4", nombre: "Chamorro"},
-        {id: "comp5", nombre: "Salchicha"},
-        {id: "comp6", nombre: "Arroz"},
-        {id: "comp7", nombre: "Salsa"}
-    ];
+<!-- Menú -->
+<section id="menu" class="w3-grid tarjeta"
+style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
 
-    const seleccionados = complementos
-        .filter(item => document.getElementById(item.id).checked)
-        .map(item => item.nombre);
+<div class="w3-padding-large">
+<h1 class="w3-center">Menú</h1>
 
-    const to = seleccionados.join(", ") || "Ninguno";
+<h4>Pollo rostizado</h4>
 
-    document.getElementById("divnom").textContent = nom1;
-    document.getElementById("divdir").textContent = dir1;
+<p class="w3-text-grey">Pollo rostizado que incluye papas asadas.</p>
 
-    document.getElementById("pan").textContent = to;
-    document.getElementById("pan1").textContent = po;
-    document.getElementById("pan2").textContent = co;
+<h4>Pollo ranchero</h4>
+<p class="w3-text-grey">Un pollo más picante y crujiente. Incluye papas
+asadas.</p>
 
-    let precioComp = seleccionados.filter(nombre => nombre !== "Ninguno").length * 30;
-    let precioPollo = 0;
-    let precioCombo = 0;
+<h4>Arroz</h4>
+<p class="w3-text-grey">Se puede pedir individualmente o en combo.</p>
 
-    if (po === "Ranchero") {
-        precioPollo = 40;
-    }
+<h4>Espagueti</h4>
+<p class="w3-text-grey">Se puede pedir individualmente o en combo.</p>
+</div>
 
-    if (po === "Rostizado") {
-        precioPollo = 50;
-    }
+<div class="w3-padding-large">
+<img src="multimedia/ll.jpg" class="w3-round w3-opacity-min" alt="Menú"
+style="width:100%">
+</div>
 
-    if (co === "Combo 1") {
-        precioCombo = 60;
-    }
+</section>
 
-    if (co === "Combo 2") {
-        precioCombo = 220;
-    }
+<!-- Contacto / Pedir -->
+<section id="contact" class="tarjeta w3-center w3-padding-32">
+<div class="t2"><h2> ¿TIENES HAMBRE? </h2></div>
+<p class="w3-large" style="margin: 20px 0 30px;">Haz tu pedido en línea y recibe tu
+ticket al instante.</p>
+<a href="Pedido.html">
+<button class="btn-pedir" type="button"> ¡PEDIR AHORA!</button>
 
-    if (co === "Combo 2 pollos") {
-        precioCombo = 220;
-    }
+</a>
+</section>
 
-    let total = precioComp + precioPollo + precioCombo;
+</main>
 
-    document.getElementById("precioComp").textContent =
-        "$" + precioComp.toFixed(2);
-
-    document.getElementById("precioPollo").textContent =
-        "$" + precioPollo.toFixed(2);
-
-    document.getElementById("precioCombo").textContent =
-        "$" + precioCombo.toFixed(2);
-
-    document.getElementById("total").textContent =
-        "$" + total.toFixed(2);
-
-    document.querySelector(".resumen").style.display = "block";
-
-    console.log("Pedido realizado por: " + nom1);
-    console.log("Dirección: " + dir1);
-    console.log("Complementos: " + to);
-    console.log("Pollo: " + po);
-    console.log("Combo: " + co);
-    console.log("Total: $" + total.toFixed(2));
-
-});
-
-</script>
+<!-- Pie de página -->
+<footer class="w3-center w3-padding-32">
+<p>
+Powered by
+<a href="https://www.w3schools.com/w3css/default.asp" title="W3.CSS"
+target="_blank">w3.css</a>
+</p>
+</footer>
 
 </body>
 </html>
