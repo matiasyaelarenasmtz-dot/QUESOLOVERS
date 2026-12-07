@@ -168,12 +168,13 @@ ticket al instante.</p>
 
 
 <footer class="w3-center w3-light-grey w3-padding-32">
-<p>
-Powered by
-<a href="https://www.w3schools.com/w3css/default.asp"
-title="W3.CSS" target="_blank">w3.css</a>
-</p>
+<p> visitanos en este navegador: <span id="visitas">0</span></p>
 </footer>
+       <script>
+              const total=Number(localStorage.getItem('visitas_pagina') || 0 )+ 1;
+              localStorage.setItem('visitas_pagina',total);
+              document.getElementById('visitas').textContent=total;
+       </script>
 
 
   
